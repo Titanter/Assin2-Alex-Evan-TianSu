@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="@string/about"
+        android:id="@+id/about"/>
+
+    <item android:title="@string/currentEvents"
+        android:id="@+id/currentEvents"/>
+
+    <item android:title="@string/myEvents"
+        android:id="@+id/myEvents"/>
+
+    <item android:title="@string/source"
+        android:id="@+id/source"/>
+</menu>

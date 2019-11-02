@@ -16,6 +16,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".AboutActivity"/>
+        <activity android:name=".CurrentEventsActivity"/>
+        <activity android:name=".MyEventsAcitivity"/>
     </application>
+
 
 </manifest>
