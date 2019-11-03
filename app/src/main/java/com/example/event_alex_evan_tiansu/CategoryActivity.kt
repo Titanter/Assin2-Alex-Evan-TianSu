@@ -1,8 +1,11 @@
 package com.example.event_alex_evan_tiansu
 
 import android.os.Bundle
+import android.os.RecoverySystem
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class CategoryActivity : AppCompatActivity(){
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -10,5 +13,16 @@ class CategoryActivity : AppCompatActivity(){
         setContentView(R.layout.activity_category)
         val categoryClicked = intent.extras!!.getString("category")
         Toast.makeText(this,categoryClicked,Toast.LENGTH_SHORT).show()
+
+        var mRview = findViewById<RecyclerView>(R.id.categorieEvents)
+
+        var testDate = arrayOf("October 21st","October 31st","November 3rd","December 24th",""+categoryClicked)
+        var shortDes =  arrayOf("Event Description","Haloween","Random Day","Christmas","Random date aswell")
+
+        mRview.layoutManager= LinearLayoutManager(this)
+        mRview.adapter = CategoryActivityAdapter(testDate,shortDes)
+
+
+
     }
 }
