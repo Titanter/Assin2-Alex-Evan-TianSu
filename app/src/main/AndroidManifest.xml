@@ -20,6 +20,7 @@
         <activity android:name=".CurrentEventsActivity"/>
         <activity android:name=".MyEventsAcitivity"/>
         <activity android:name=".CategoryActivity"/>
+        <activity android:name=".EventActivity"/>
     </application>
 
 
