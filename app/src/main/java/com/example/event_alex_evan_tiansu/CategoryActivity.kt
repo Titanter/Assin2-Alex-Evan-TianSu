@@ -11,6 +11,7 @@ class CategoryActivity : AppCompatActivity(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_category)
+
         val categoryClicked = intent.extras!!.getString("category")
         Toast.makeText(this,categoryClicked,Toast.LENGTH_SHORT).show()
 

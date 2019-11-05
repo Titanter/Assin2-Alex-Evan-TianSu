@@ -19,12 +19,13 @@ class MainActivity : AppCompatActivity() {
         var mView = findViewById<RecyclerView>(R.id.mainRecyclerView)
 
         //These two arrays are just a test to show the Recycler view in action. Yes the pictures are really crappy looking
-        var testCategories = arrayOf("Test Event","Test Second Event","Third Test Event","Fourth Test Event","Fifth Test Event")
+        var testCategories = arrayOf("Test Category","Test Second Category","Third Test Category","Fourth Test Category","Fifth Test Category")
         var testImages = arrayOf(R.drawable.baseline_android_black_18dp,R.drawable.ic_launcher_background,R.drawable.baseline_date_range_black_18dp,R.drawable.baseline_bookmark_black_18dp,R.drawable.baseline_fingerprint_black_18dp)
 
         mView.layoutManager = LinearLayoutManager(this)
         mView.adapter = MainActivityCategoryAdapter(testCategories,testImages)
     }
+    //http://mariechatfield.com/tutorials/firebase/step2.html
 
     /**
      * This method sets up the option menu refrencing the menu
