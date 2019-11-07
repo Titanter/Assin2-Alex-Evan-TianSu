@@ -20,28 +20,31 @@ class MainActivity : AppCompatActivity() {
     private var categoryList : MutableList<CategoryInfo> = mutableListOf()
     private lateinit var mView : RecyclerView
 
+    private var categoryListener: ValueEventListener = object : ValueEventListener {
+        override fun onDataChange(dataSnapshot: DataSnapshot) {
+            Log.i("categoryListener","categories initilized")
+            loadCategoryList(dataSnapshot)
+        }
+        override fun onCancelled(databaseError: DatabaseError) {
+            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
+            // Getting Item failed, log a message
+            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //FirebaseDatabase.getInstance().setPersistenceEnabled(true)
         setContentView(R.layout.activity_main)
 
         mView = findViewById(R.id.mainRecyclerView)
-
-        database = FirebaseDatabase.getInstance().getReference("/categories")
-        database.addValueEventListener(categoryListener)
-
-
-        //These two arrays are just a test to show the Recycler view in action. Yes the pictures are really crappy looking
-        var testCategories = arrayOf("Test Category","Test Second Category","Third Test Category","Fourth Test Category","Fifth Test Category")
-        var testImages = arrayOf(R.drawable.baseline_android_black_18dp,
-            R.drawable.ic_launcher_background,
-            R.drawable.baseline_date_range_black_18dp,
-            R.drawable.baseline_bookmark_black_18dp,
-            R.drawable.baseline_fingerprint_black_18dp)
+        categoryList = mutableListOf()
 
         mView.layoutManager = LinearLayoutManager(this)
-        mView.adapter = MainActivityCategoryAdapter(categoryList,testImages)
-        //ArrayAdapter(this,R.layout.category_list_item,categoryList)
+        mView.adapter = MainActivityCategoryAdapter(categoryList)
+
+        database = FirebaseDatabase.getInstance().getReference("/categories")
+        database.orderByKey().addValueEventListener(categoryListener)
 
         Log.i("Oncreate","On create finished")
     }
@@ -100,19 +103,6 @@ class MainActivity : AppCompatActivity() {
 
                 Log.i("loadCategoryList","Category: "+c.category  )
             }
-        }
-        (mView.adapter as MainActivityCategoryAdapter).notifyDataSetChanged()
-    }
-
-    var categoryListener: ValueEventListener = object : ValueEventListener {
-        override fun onDataChange(dataSnapshot: DataSnapshot) {
-            Log.i("categoryListener","categories initilized")
-            loadCategoryList(dataSnapshot)
-        }
-        override fun onCancelled(databaseError: DatabaseError) {
-            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            // Getting Item failed, log a message
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
 }
