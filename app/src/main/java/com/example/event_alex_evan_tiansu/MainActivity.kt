@@ -20,14 +20,17 @@ class MainActivity : AppCompatActivity() {
     private var categoryList : MutableList<CategoryInfo> = mutableListOf()
     private lateinit var mView : RecyclerView
 
+    /**
+     * This variable is an event listiner on the database, so if
+     * the database is changed this will be called also this is called
+     * on start of the application
+     */
     private var categoryListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot) {
-            Log.i("categoryListener","categories initilized")
             loadCategoryList(dataSnapshot)
         }
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            // Getting Item failed, log a message
             Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
@@ -40,11 +43,12 @@ class MainActivity : AppCompatActivity() {
         mView = findViewById(R.id.mainRecyclerView)
         categoryList = mutableListOf()
 
+        //Connection to database
+        database = FirebaseDatabase.getInstance().getReference()
+        database.orderByKey().addValueEventListener(categoryListener)
+
         mView.layoutManager = LinearLayoutManager(this)
         mView.adapter = MainActivityCategoryAdapter(categoryList)
-
-        database = FirebaseDatabase.getInstance().getReference("/categories")
-        database.orderByKey().addValueEventListener(categoryListener)
 
         Log.i("Oncreate","On create finished")
     }
@@ -80,6 +84,12 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
+    /**
+     * This method talks to the database and retrives
+     * data and stores it into a category list which
+     * is then passed to the recycler adapter to then
+     * display for the user along with the image
+     */
     private fun loadCategoryList(dataSnapshot : DataSnapshot){
         Log.i("loadCategoryList","Method Started" )
 
@@ -100,9 +110,9 @@ class MainActivity : AppCompatActivity() {
                 c.category = map["category"] as String
                 c.image = map["image"] as String
                 categoryList.add(c)
-
-                Log.i("loadCategoryList","Category: "+c.category  )
             }
         }
+        (mView.adapter as MainActivityCategoryAdapter).notifyDataSetChanged()
+        Log.i("loadCategoryList","Category Initilized ")
     }
 }

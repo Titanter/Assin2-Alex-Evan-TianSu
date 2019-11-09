@@ -5,10 +5,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.content.ContextCompat.startActivity
 import androidx.recyclerview.widget.RecyclerView
-import kotlinx.android.synthetic.main.main_list_item.view.*
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.category_list_item.view.*
 
 /**
  * This adapter is to set the RecyclerView of the MainActivity Activity
@@ -19,7 +19,7 @@ class MainActivityCategoryAdapter (categories: MutableList<CategoryInfo> ): Recy
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CustomViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
-        val cell = layoutInflater.inflate(R.layout.main_list_item,parent,false)
+        val cell = layoutInflater.inflate(R.layout.category_list_item,parent,false)
         Log.i("onCreateViewHolder","Cell layout initilized")
         return CustomViewHolder(cell)
     }
@@ -40,19 +40,19 @@ class MainActivityCategoryAdapter (categories: MutableList<CategoryInfo> ): Recy
     override fun onBindViewHolder(holder: CustomViewHolder, position: Int) {
         val categoryInfo = listOfCategories[position]
 
-        //val categoryPic = categoryPictures[position]
+        val categoryPic = categoryInfo.image
+        val picasso = Picasso.get()
 
         holder.view.categoryName?.text = categoryInfo.category
 
-        //holder.view.categoryImage?.setImageResource(categoryPic)
+        picasso.load(categoryPic).into(holder.view.categoryImage)
 
         holder.view.setOnClickListener{
-            val intent = Intent(Intent(holder.view.context, CategoryActivity::class.java))
+            val intent = Intent(Intent(holder.view.context, CategoryEventsActivity::class.java))
             intent.putExtra("category",categoryInfo.category)
             startActivity(holder.view.context,intent,null)
-
-            //Toast.makeText(holder.view.context,category,Toast.LENGTH_SHORT).show()
         }
+
         Log.i("onBindViewHolder",
             "Category :${categoryInfo.category} binded to the view and onClick initilized to cell"
         )
