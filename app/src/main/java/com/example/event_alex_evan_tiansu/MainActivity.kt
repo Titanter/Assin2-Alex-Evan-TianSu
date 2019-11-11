@@ -11,6 +11,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
 
@@ -19,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var database: DatabaseReference
     private var categoryList : MutableList<CategoryInfo> = mutableListOf()
     private lateinit var mView : RecyclerView
+    private lateinit var mAuth : FirebaseAuth
 
     /**
      * This variable is an event listiner on the database, so if
@@ -39,16 +41,19 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         //FirebaseDatabase.getInstance().setPersistenceEnabled(true)
         setContentView(R.layout.activity_main)
-
+        setTitle(R.string.categories)
         mView = findViewById(R.id.mainRecyclerView)
         categoryList = mutableListOf()
 
+        mAuth = FirebaseAuth.getInstance()
         //Connection to database
         database = FirebaseDatabase.getInstance().getReference()
         database.orderByKey().addValueEventListener(categoryListener)
 
         mView.layoutManager = LinearLayoutManager(this)
         mView.adapter = MainActivityCategoryAdapter(categoryList)
+
+        mAuth.addAuthStateListener (mAuthListiner)
 
         Log.i("Oncreate","On create finished")
     }
@@ -78,6 +83,7 @@ class MainActivity : AppCompatActivity() {
             R.id.currentEvents-> intent = Intent(Intent(this, CurrentEventsActivity::class.java))
             R.id.myEvents -> intent = Intent(Intent(this, MyEventsAcitivity::class.java))
             R.id.source -> intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.dawsoncollege.qc.ca/"))
+            R.id.logOut ->  FirebaseAuth.getInstance().signOut()
         }
         Log.d("onOptionsItemSelected","intent "+item.itemId+" starting")
         startActivity(intent)
@@ -105,7 +111,7 @@ class MainActivity : AppCompatActivity() {
                 val currentCategory = iterator.next()
                 val c = CategoryInfo.create()
 
-                val map = currentCategory.getValue() as HashMap<String,String>
+                val map = currentCategory.getValue() as HashMap<*, *>
 
                 c.category = map["category"] as String
                 c.image = map["image"] as String
@@ -114,5 +120,13 @@ class MainActivity : AppCompatActivity() {
         }
         (mView.adapter as MainActivityCategoryAdapter).notifyDataSetChanged()
         Log.i("loadCategoryList","Category Initilized ")
+    }
+
+    var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener{
+        override fun onAuthStateChanged(p0: FirebaseAuth) {
+            if(mAuth.currentUser == null){
+                startActivity(Intent(this@MainActivity, AuthenticationActivity::class.java))
+            }
+        }
     }
 }

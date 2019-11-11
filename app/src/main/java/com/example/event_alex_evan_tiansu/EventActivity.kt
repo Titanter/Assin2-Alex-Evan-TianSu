@@ -13,6 +13,7 @@ class EventActivity : AppCompatActivity()  {
         setContentView(R.layout.activity_event)
 
         val dateClicked = intent.extras!!.getString("EventDate")
+        setTitle(dateClicked)
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)

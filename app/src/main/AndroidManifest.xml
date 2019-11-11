@@ -21,6 +21,7 @@
         <activity android:name=".MyEventsAcitivity"/>
         <activity android:name=".CategoryEventsActivity"/>
         <activity android:name=".EventActivity"/>
+        <activity android:name=".AuthenticationActivity"/>
     </application>
 
 
