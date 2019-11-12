@@ -86,7 +86,7 @@ class AuthenticationActivity : AppCompatActivity() {
 
     public override fun onStart() {
         super.onStart()
-        val currentUser = mAuth.currentUser
+        //val currentUser = mAuth.currentUser
         mAuth.addAuthStateListener (mAuthListiner)
     }
 
@@ -99,12 +99,10 @@ class AuthenticationActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     // Sign in success, update UI with the signed-in user's information
                     Log.d("firebaseAuthWithGoogle", "signInWithCredential:success")
-                    val user = mAuth.currentUser
-                    //updateUI(user)
+                    //val user = mAuth.currentUser
                 } else {
                     Log.w("firebaseAuthWithGoogle", "signInWithCredential:failure", task.exception)
                     Toast.makeText(this,"Authentication Failed",Toast.LENGTH_LONG).show()
-                    //updateUI(null)
                 }
             }
     }
