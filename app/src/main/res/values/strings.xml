@@ -15,6 +15,7 @@
     <string name="categories">Categories</string>
     <string name="events">Events</string>
     <string name="current">Current events</string>
+    <string name="myevents">My Events</string>
     <string name="auth">Authentication</string>
     <string name="logOut">Log Out</string>
 </resources>
