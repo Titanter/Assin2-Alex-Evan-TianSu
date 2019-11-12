@@ -16,4 +16,5 @@
     <string name="events">Events</string>
     <string name="auth">Authentication</string>
     <string name="logOut">Log Out</string>
+    <string name="isFavoritedKey">isFavorited</string>
 </resources>
