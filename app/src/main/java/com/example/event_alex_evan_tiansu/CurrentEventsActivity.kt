@@ -16,12 +16,14 @@ class CurrentEventsActivity  : AppCompatActivity(){
 
         var mRview = findViewById<RecyclerView>(R.id.currentEvents)
 
-        var testDate = arrayOf("current test","current test","current test","current test",""+categoryClicked)
-        var shortDes =  arrayOf("current test","current test","current test","current test","current test")
+        var testDate = arrayListOf<String>("current test","current test","current test","current test",""+categoryClicked)
+        var shortDes =  arrayListOf<String>("current test","current test","current test","current test","current test")
+        var eventKeys =  arrayListOf<String>("current test","current test","current test","current test","current test")
+
 
         //replace with database code later
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(testDate,shortDes)
+        mRview.adapter = CategoryEventsAdapter(testDate,shortDes, eventKeys)
     }
 }

@@ -1,6 +1,7 @@
 package com.example.event_alex_evan_tiansu
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
@@ -30,7 +31,8 @@ class EventActivity : AppCompatActivity()  {
     private lateinit var eventTitle: TextView
     private lateinit var eventImage : ImageView
     private lateinit var eventDesc : TextView
-    private var isFavorited = false
+    private lateinit var sharedPref: SharedPreferences
+    private var isFavorited = false;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +56,7 @@ class EventActivity : AppCompatActivity()  {
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
 
-        val sharedPref = getPreferences(Context.MODE_PRIVATE)
+        sharedPref = getPreferences(Context.MODE_PRIVATE)
         isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
 
 
@@ -70,14 +72,29 @@ class EventActivity : AppCompatActivity()  {
 
 
         fab.setOnClickListener{
-            favoriteOnClick()//add database ref,others?
-            //also create array of faves
-            //Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
+            favoriteOnClick(eventKey, fab)//add database ref,others?
+
         }
     }
 
-    fun favoriteOnClick(){
+    private fun favoriteOnClick( eventKey: String, fab : FloatingActionButton){
 
+        //If the event is already favorite it will unfavorite and ice versa
+        with(sharedPref.edit()){
+            putBoolean(eventKey + "Favorited", !isFavorited)
+            commit()
+        }
+
+        if (isFavorited){
+            fab.setBackgroundColor(Color.TRANSPARENT)
+            Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
+        }
+        else{
+            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+            Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
+        }
+
+        isFavorited = !isFavorited
     }
 
     private var eventListener: ValueEventListener = object : ValueEventListener {

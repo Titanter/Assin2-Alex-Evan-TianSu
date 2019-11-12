@@ -8,7 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.category_event_list_item.view.*
 
-class CategoryEventsAdapter (dates :Array <String>, shortDes: Array <String> , eventKeys : Array<String> ): RecyclerView.Adapter<CustomViewHolder>(){
+class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <String> , eventKeys : ArrayList<String> ): RecyclerView.Adapter<CustomViewHolder>(){
     private var listOfDates  = dates
     private var listOfShortDescriptions = shortDes
     private var listOfEventkeys = eventKeys

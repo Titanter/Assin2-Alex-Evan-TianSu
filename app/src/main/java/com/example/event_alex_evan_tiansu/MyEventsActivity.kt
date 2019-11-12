@@ -16,12 +16,13 @@ class MyEventsActivity : AppCompatActivity() {
 
         var mRview = findViewById<RecyclerView>(R.id.myEvents)
 
-        var testDate = arrayOf("event test","event test","event test","event test",""+categoryClicked)
-        var shortDes =  arrayOf("event test","event test","event test","event test","event test")
+        var testDate = arrayListOf<String>("event test","event test","event test","event test",""+categoryClicked)
+        var shortDes =  arrayListOf<String>("event test","event test","event test","event test","event test")
+        var eventKeys =  arrayListOf<String>("event test","event test","event test","event test","event test")
 
         //replace with database code later
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(testDate,shortDes)
+        mRview.adapter = CategoryEventsAdapter(testDate,shortDes, eventKeys)
     }
 }
