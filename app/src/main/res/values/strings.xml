@@ -14,6 +14,7 @@
     <string name="tiansu"> Tian-Su Zhong </string>
     <string name="categories">Categories</string>
     <string name="events">Events</string>
+    <string name="current">Current events</string>
     <string name="auth">Authentication</string>
     <string name="logOut">Log Out</string>
 </resources>

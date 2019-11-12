@@ -19,6 +19,7 @@ class EventActivity : AppCompatActivity()  {
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
         fab.setOnClickListener{
             Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
+            //put favorite functions here
         }
     }
 }
