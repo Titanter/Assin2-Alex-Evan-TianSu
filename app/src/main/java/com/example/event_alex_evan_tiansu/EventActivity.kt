@@ -26,6 +26,7 @@ data class Event(
 class EventActivity : AppCompatActivity()  {
 
     private lateinit var database: DatabaseReference
+    private lateinit var eventTitle: TextView
     private lateinit var eventImage : ImageView
     private lateinit var eventDesc : TextView
 
@@ -34,9 +35,10 @@ class EventActivity : AppCompatActivity()  {
         setContentView(R.layout.activity_event)
 
         eventImage = findViewById(R.id.eventImage)
+        eventTitle = findViewById(R.id.eventTitle)
         eventDesc = findViewById(R.id.longDescription)
 
-        val eventKey = intent.extras!!.getString("EventKey")
+        val eventKey = intent.extras!!.getString("eventKey")
 
         database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
         database.addValueEventListener(eventListener)
@@ -45,11 +47,19 @@ class EventActivity : AppCompatActivity()  {
         val dateClicked = intent.extras!!.getString("EventDate")
         title = dateClicked
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
+        /*
+
+        **PSEUDO CODE
 
         val sharedPref = getPreferences(Context.MODE_PRIVATE)
         val isFavorited = sharedPref.getBoolean(getString(R.string.isFavoritedKey), false)
+         */
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
+
+        /*
+
+        **PSEUDO CODE
 
         if (isFavorited) {
             fab.setBackgroundColor(Color.rgb(240, 24, 146))
@@ -57,6 +67,7 @@ class EventActivity : AppCompatActivity()  {
         else {
             fab.setBackgroundColor(Color.TRANSPARENT)
         }
+         */
 
         fab.setOnClickListener{
             Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
@@ -71,7 +82,8 @@ class EventActivity : AppCompatActivity()  {
             val picasso = Picasso.get()
             picasso.load(event!!.imageUrl).into(eventImage)
 
-
+            eventTitle.text = event.title
+            eventDesc.text = event.longDesc
 
         }
         override fun onCancelled(databaseError: DatabaseError) {

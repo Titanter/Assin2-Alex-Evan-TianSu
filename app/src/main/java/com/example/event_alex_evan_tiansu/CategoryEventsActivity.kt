@@ -18,9 +18,10 @@ class CategoryEventsActivity : AppCompatActivity(){
 
         var testDate = arrayOf("October 21st","October 31st","November 3rd","December 24th",""+categoryClicked)
         var shortDes =  arrayOf("Event Description","Haloween","Random Day","Christmas","Random date aswell")
+        var testEventKeys = arrayOf("nicoBar", "entropy", "concordia", "alcArts", "therapyDay")
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(testDate,shortDes)
+        mRview.adapter = CategoryEventsAdapter(testDate,shortDes, testEventKeys)
 
 
 
