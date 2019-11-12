@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
 
         mAuth = FirebaseAuth.getInstance()
         //Connection to database
-        database = FirebaseDatabase.getInstance().getReference()
+        database = FirebaseDatabase.getInstance().getReference("/categories")
         database.orderByKey().addValueEventListener(categoryListener)
 
         mView.layoutManager = LinearLayoutManager(this)
@@ -98,28 +98,20 @@ class MainActivity : AppCompatActivity() {
      */
     private fun loadCategoryList(dataSnapshot : DataSnapshot){
         Log.i("loadCategoryList","Method Started" )
+        val singleCategory = dataSnapshot.children.iterator()
 
-        val categories = dataSnapshot.children.iterator()
+        while(singleCategory.hasNext()){
+            val index  = singleCategory.next()
+            val map = index.getValue() as HashMap <*,*>
 
-        if(categories.hasNext()){
-            categoryList.clear()
+            val c = CategoryInfo.create()
+            c.category = map["category"] as String
+            c.image = map["image"] as String
 
-            val index = categories.next()
-            val iterator = index.children.iterator()
-
-            while (iterator.hasNext()){
-                val currentCategory = iterator.next()
-                val c = CategoryInfo.create()
-
-                val map = currentCategory.getValue() as HashMap<*, *>
-
-                c.category = map["category"] as String
-                c.image = map["image"] as String
-                categoryList.add(c)
-            }
+            categoryList.add(c)
         }
         (mView.adapter as MainActivityCategoryAdapter).notifyDataSetChanged()
-        Log.i("loadCategoryList","Category Initilized ")
+        Log.i("loadCategoryList","Category Initilized")
     }
 
     var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener{
