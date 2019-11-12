@@ -30,6 +30,7 @@ class EventActivity : AppCompatActivity()  {
     private lateinit var eventTitle: TextView
     private lateinit var eventImage : ImageView
     private lateinit var eventDesc : TextView
+    private var isFavorited = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +55,7 @@ class EventActivity : AppCompatActivity()  {
 
 
         val sharedPref = getPreferences(Context.MODE_PRIVATE)
-        val isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
+        isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
 
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
@@ -90,14 +91,5 @@ class EventActivity : AppCompatActivity()  {
             Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
-
-    private fun checkUrl(text: String): String{
-
-
-
-        return ""
-    }
-
-
 
 }
