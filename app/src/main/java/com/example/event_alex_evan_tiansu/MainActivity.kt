@@ -81,7 +81,7 @@ class MainActivity : AppCompatActivity() {
         when(item.itemId){
             R.id.about -> intent = Intent(Intent(this, AboutActivity::class.java))
             R.id.currentEvents-> intent = Intent(Intent(this, CurrentEventsActivity::class.java))
-            R.id.myEvents -> intent = Intent(Intent(this, MyEventsAcitivity::class.java))
+            R.id.myEvents -> intent = Intent(Intent(this, MyEventsActivity::class.java))
             R.id.source -> intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.dawsoncollege.qc.ca/"))
             R.id.logOut ->  FirebaseAuth.getInstance().signOut()
         }
