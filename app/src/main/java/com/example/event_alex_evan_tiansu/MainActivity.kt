@@ -98,10 +98,10 @@ class MainActivity : AppCompatActivity() {
      */
     private fun loadCategoryList(dataSnapshot : DataSnapshot){
         Log.i("loadCategoryList","Method Started" )
-        val singleCategory = dataSnapshot.children.iterator()
+        val categoryIterator = dataSnapshot.children.iterator()
 
-        while(singleCategory.hasNext()){
-            val index  = singleCategory.next()
+        while(categoryIterator.hasNext()){
+            val index  = categoryIterator.next()
             val map = index.getValue() as HashMap <*,*>
 
             val c = CategoryInfo.create()
