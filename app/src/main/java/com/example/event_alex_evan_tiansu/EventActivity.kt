@@ -26,8 +26,7 @@ class EventActivity : AppCompatActivity()  {
 
         database = FirebaseDatabase.getInstance().getReference()
 
-        val imageId = intent.extras!!.getInt("EventImageId")
-        eventImage.setImageResource(imageId)
+
 
         val dateClicked = intent.extras!!.getString("EventDate")
         setTitle(dateClicked)

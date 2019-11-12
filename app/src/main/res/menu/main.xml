@@ -11,4 +11,7 @@
 
     <item android:title="@string/source"
         android:id="@+id/source"/>
+
+    <item android:title="@string/logOut"
+        android:id="@+id/logOut"/>
 </menu>

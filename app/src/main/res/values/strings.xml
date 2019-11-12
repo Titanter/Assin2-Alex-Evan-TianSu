@@ -5,7 +5,15 @@
     <string name ="about">About</string>
     <string name="currentEvents">Current Events</string>
     <string name="myEvents">My Event Favorites</string>
+
     <string name="appDescription">This applications is a tracking event app. This app uses a database called firebase to retrive
     and display these calendar events in a scrolling recycling view for the users pleasure. All event categories are divided up
     and when these title cards are clicked the user is redirected to a page to be shown more information about that specific event</string>
+    <string name="alex">Alex Bellerive</string>
+    <string name="evan">Evan Greenstien</string>
+    <string name="tiansu"> Tian-Su Zhong </string>
+    <string name="categories">Categories</string>
+    <string name="events">Events</string>
+    <string name="auth">Authentication</string>
+    <string name="logOut">Log Out</string>
 </resources>
