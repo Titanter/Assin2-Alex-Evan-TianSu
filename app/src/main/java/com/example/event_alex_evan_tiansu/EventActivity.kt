@@ -70,8 +70,14 @@ class EventActivity : AppCompatActivity()  {
 
 
         fab.setOnClickListener{
-            Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
+            favoriteOnClick()//add database ref,others?
+            //also create array of faves
+            //Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
         }
+    }
+
+    fun favoriteOnClick(){
+
     }
 
     private var eventListener: ValueEventListener = object : ValueEventListener {
@@ -84,7 +90,6 @@ class EventActivity : AppCompatActivity()  {
 
             eventTitle.text = event.title
             eventDesc.text = event.longDesc
-
         }
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
