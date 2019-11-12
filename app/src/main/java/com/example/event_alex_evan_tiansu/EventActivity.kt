@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 
 private lateinit var database: DatabaseReference
 private lateinit var eventImage : ImageView
@@ -22,8 +24,10 @@ class EventActivity : AppCompatActivity()  {
         eventImage = findViewById(R.id.eventImage)
         eventDesc = findViewById(R.id.longDescription)
 
-
         database = FirebaseDatabase.getInstance().getReference()
+
+        val imageId = intent.extras!!.getInt("EventImageId")
+        eventImage.setImageResource(imageId)
 
         val dateClicked = intent.extras!!.getString("EventDate")
         setTitle(dateClicked)
@@ -35,21 +39,6 @@ class EventActivity : AppCompatActivity()  {
         }
     }
 
-    /**
-     * This variable is an event listener on the database, so if
-     * the database is changed this will be called also this is called
-     * on start of the application
-     *
-     * ** Change for Event activity **
-     */
-    private var categoryListener: ValueEventListener = object : ValueEventListener {
-        override fun onDataChange(dataSnapshot: DataSnapshot) {
-            loadCategoryList(dataSnapshot)
-        }
-        override fun onCancelled(databaseError: DatabaseError) {
-            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
-        }
-    }
+
 
 }
