@@ -33,6 +33,7 @@ class CategoryEventsAdapter (dates :Array <String>, shortDes: Array <String> ): 
         holder.view.setOnClickListener{
             val intent = Intent(Intent(holder.view.context, EventActivity::class.java))
             intent.putExtra("EventDate",date)
+
             ContextCompat.startActivity(holder.view.context, intent, null)
 
             //Toast.makeText(holder.view.context,category,Toast.LENGTH_SHORT).show()

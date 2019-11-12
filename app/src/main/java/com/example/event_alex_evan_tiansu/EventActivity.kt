@@ -1,5 +1,7 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.widget.ImageView
@@ -10,12 +12,23 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.firebase.database.*
+import com.squareup.picasso.Picasso
 
-private lateinit var database: DatabaseReference
-private lateinit var eventImage : ImageView
-private lateinit var eventDesc : TextView
+@IgnoreExtraProperties
+data class Event(
+    var category: String = "",
+    var date: String = "",
+    var imageUrl: String = "",
+    var longDesc: String = "",
+    var title: String = ""
+)
 
 class EventActivity : AppCompatActivity()  {
+
+    private lateinit var database: DatabaseReference
+    private lateinit var eventImage : ImageView
+    private lateinit var eventDesc : TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event)
@@ -23,14 +36,28 @@ class EventActivity : AppCompatActivity()  {
         eventImage = findViewById(R.id.eventImage)
         eventDesc = findViewById(R.id.longDescription)
 
+        val eventKey = intent.extras!!.getString("EventKey")
 
-        database = FirebaseDatabase.getInstance().getReference()
+        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
+        database.addValueEventListener(eventListener)
+
 
         val dateClicked = intent.extras!!.getString("EventDate")
-        setTitle(dateClicked)
+        title = dateClicked
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
+        val sharedPref = getPreferences(Context.MODE_PRIVATE)
+        val isFavorited = sharedPref.getBoolean(getString(R.string.isFavoritedKey), false)
+
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
+
+        if (isFavorited) {
+            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+        }
+        else {
+            fab.setBackgroundColor(Color.TRANSPARENT)
+        }
+
         fab.setOnClickListener{
             favoriteOnClick()//add database ref,others?
             //also create array of faves
@@ -42,21 +69,21 @@ class EventActivity : AppCompatActivity()  {
 
     }
 
-    /**
-     * This variable is an event listener on the database, so if
-     * the database is changed this will be called also this is called
-     * on start of the application
-     *
-     * ** Change for Event activity **
-     */
-    private var categoryListener: ValueEventListener = object : ValueEventListener {
+    private var eventListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot) {
-            //loadCategoryList(dataSnapshot)
+            //Get the one event and display its image and description
+            val event = dataSnapshot.getValue(Event::class.java)
+
+            val picasso = Picasso.get()
+            picasso.load(event!!.imageUrl).into(eventImage)
+
         }
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
             Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
+
+
 
 }
