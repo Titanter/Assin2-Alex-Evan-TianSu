@@ -32,7 +32,8 @@ class AuthenticationActivity : AppCompatActivity() {
     var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener{
         override fun onAuthStateChanged(p0: FirebaseAuth) {
             if(mAuth.currentUser != null){
-                startActivity(Intent(this@AuthenticationActivity, CurrentEventsActivity::class.java))
+               Log.i("onAuthStateChanged","Going to CurrentAtivities")
+                startActivity(Intent(this@AuthenticationActivity, MainActivity::class.java))
             }
         }
     }
@@ -74,7 +75,8 @@ class AuthenticationActivity : AppCompatActivity() {
                 // Google Sign In was successful, authenticate with Firebase
                 val account = task.getResult(ApiException::class.java)
                 firebaseAuthWithGoogle(account!!)
-            } catch (e: ApiException) {
+            }
+            catch (e: ApiException) {
                 Toast.makeText(this,"An error occured during Authentication " , Toast.LENGTH_LONG).show()
                 Log.w("onActivityResult", "Google sign in failed", e)
 
