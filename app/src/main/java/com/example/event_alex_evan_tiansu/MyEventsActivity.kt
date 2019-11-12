@@ -14,7 +14,7 @@ class MyEventsActivity : AppCompatActivity() {
         val categoryClicked = intent.extras!!.getString("category")
         Toast.makeText(this,categoryClicked, Toast.LENGTH_SHORT).show()
 
-        var mRview = findViewById<RecyclerView>(R.id.currentEvents)
+        var mRview = findViewById<RecyclerView>(R.id.myEvents)
 
         var testDate = arrayOf("event test","event test","event test","event test",""+categoryClicked)
         var shortDes =  arrayOf("event test","event test","event test","event test","event test")

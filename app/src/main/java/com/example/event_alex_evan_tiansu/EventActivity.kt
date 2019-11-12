@@ -46,7 +46,7 @@ class EventActivity : AppCompatActivity()  {
      */
     private var categoryListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot) {
-            loadCategoryList(dataSnapshot)
+            //loadCategoryList(dataSnapshot)
         }
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
