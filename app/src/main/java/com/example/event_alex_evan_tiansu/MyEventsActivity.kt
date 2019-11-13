@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
@@ -12,22 +13,25 @@ import com.google.firebase.database.*
 class MyEventsActivity : AppCompatActivity() {
     //private lateinit var categoryClicked : String
     private lateinit var database: Query
+    private lateinit var usersDB : Query
     private var eventsList : MutableList<EventInfo> = mutableListOf()
     private lateinit var mRview : RecyclerView
-    private lateinit var sharedPref: SharedPreferences
+    private lateinit var sharedPrefs: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_category)
-        setTitle(R.string.events)
-        //categoryClicked = intent.extras!!.getString("category")!!
+        setTitle(R.string.myevents)
 
-        //Log.i("EventsActivity",categoryClicked)
+        database = FirebaseDatabase.getInstance().getReference("/events")
+        database.addValueEventListener(eventsListener)
 
-        database = FirebaseDatabase.getInstance().getReference("/events").orderByChild("category")
-        database.addValueEventListener(categoryEventsListener)
+        sharedPrefs = getPreferences(Context.MODE_PRIVATE)
 
-        mRview = findViewById(R.id.categorieEvents)
+        usersDB = FirebaseDatabase.getInstance().getReference("/users")
+
+
+        mRview = findViewById(R.id.myEvents)
 
         mRview.layoutManager= LinearLayoutManager(this)
         mRview.adapter = CategoryEventsAdapter(eventsList)
@@ -35,39 +39,57 @@ class MyEventsActivity : AppCompatActivity() {
 
     }
 
-    private var categoryEventsListener: ValueEventListener = object : ValueEventListener {
+    private var eventsListener: ValueEventListener = object : ValueEventListener {
+        override fun onCancelled(databaseError: DatabaseError) {
+            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
+            Log.w("eventsListener", "loadItem:onCancelled", databaseError.toException())
+        }
+
         override fun onDataChange(dataSnapshot: DataSnapshot){
-            val categoryEvents = dataSnapshot.children.iterator()
-            Log.i("categoryEventsListener",dataSnapshot.toString())
-            while(categoryEvents.hasNext()){
-                var event = categoryEvents.next()
-                val category = event.child("category").value as String
-                //if(category.equals(categoryClicked)){
-                    val categoryEvent = EventInfo.create()
+            val events = dataSnapshot.children.iterator()
+            Log.i("eventsListener",dataSnapshot.toString())
+            while(events.hasNext()){
+                var event = events.next()
 
-                    categoryEvent.key = event.key as String
-                    categoryEvent.date = event.child("date").value as String
-                    categoryEvent.longDesc = event.child("longDesc").value as String
-                    categoryEvent.imageUrl = event.child("imageUrl").value as String
-                    categoryEvent.title = event.child("title").value as String
+                val eventInfo = EventInfo.create()
 
-                    //We are going to need to have a short description field in the database and show that as a short description
+                eventInfo.key = event.key as String
+                eventInfo.date = event.child("date").value as String
+                eventInfo.longDesc = event.child("longDesc").value as String
+                eventInfo.imageUrl = event.child("imageUrl").value as String
+                eventInfo.title = event.child("title").value as String
 
-                    /*
-                    if (desc.length > 30){
-                        desc = desc.substring(0, 30) + "..."
-                    }
-                    */
+                eventsList.add(eventInfo)
 
-                    eventsList.add(categoryEvent)
-                //}
             }
             (mRview.adapter as CategoryEventsAdapter).notifyDataSetChanged()
         }
 
-        override fun onCancelled(databaseError: DatabaseError) {
-            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
+        private var usersListener: ValueEventListener = object : ValueEventListener {
+            override fun onCancelled(databaseError: DatabaseError) {
+                Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
+                Log.w("usersListener", "loadItem:onCancelled", databaseError.toException())            }
+
+            override fun onDataChange(dataSnapshot: DataSnapshot){
+                Log.i("usersListener",dataSnapshot.toString())
+
+                val users = dataSnapshot.children.iterator()
+                val email = sharedPrefs.getString("loggedInUser", "ERROR")
+
+                while(users.hasNext()){
+                    var user = users.next()
+                    val userEmail = user.child("email").value as String
+
+                    if (userEmail == email){
+                        for (event in eventsList){
+
+                        }
+                    }
+
+            }
+
         }
+
+
     }
 }
