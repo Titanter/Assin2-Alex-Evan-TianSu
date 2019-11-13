@@ -19,28 +19,28 @@ class CurrentEventsActivity  : AppCompatActivity(){
         setTitle(R.string.current)
 
         database = FirebaseDatabase.getInstance().getReference("/events").orderByChild("category")
-        database.addValueEventListener(categoryEventsListener)
+        database.addValueEventListener(currentEventsListener)
 
-        mRview = findViewById(R.id.categorieEvents)
+        mRview = findViewById(R.id.currentEvents)
 
         mRview.layoutManager= LinearLayoutManager(this)
         mRview.adapter = CategoryEventsAdapter(eventsList)
     }
 
-    private var categoryEventsListener: ValueEventListener = object : ValueEventListener {
+    private var currentEventsListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot){
-            val categoryEvents = dataSnapshot.children.iterator()
-            Log.i("categoryEventsListener",dataSnapshot.toString())
-            while(categoryEvents.hasNext()){
-                var event = categoryEvents.next()
+            val currentEvents = dataSnapshot.children.iterator()
+            Log.i("currentEventsListener",dataSnapshot.toString())
+            while(currentEvents.hasNext()){
+                var event = currentEvents.next()
                 val category = event.child("category").value as String
-                    val categoryEvent = EventInfo.create()
+                val currentEvent = EventInfo.create()
 
-                    categoryEvent.key = event.key as String
-                    categoryEvent.date = event.child("date").value as String
-                    categoryEvent.longDesc = event.child("longDesc").value as String
-                    categoryEvent.imageUrl = event.child("imageUrl").value as String
-                    categoryEvent.title = event.child("title").value as String
+                currentEvent.key = event.key as String
+                currentEvent.date = event.child("date").value as String
+                currentEvent.longDesc = event.child("longDesc").value as String
+                currentEvent.imageUrl = event.child("imageUrl").value as String
+                currentEvent.title = event.child("title").value as String
 
                     //We are going to need to have a short description field in the database and show that as a short description
 
@@ -50,14 +50,14 @@ class CurrentEventsActivity  : AppCompatActivity(){
                     }
                     */
 
-                    eventsList.add(categoryEvent)
+                    eventsList.add(currentEvent)
             }
             (mRview.adapter as CategoryEventsAdapter).notifyDataSetChanged()
         }
 
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
+            Log.w("currentListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
 }

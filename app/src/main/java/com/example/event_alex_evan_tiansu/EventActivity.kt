@@ -48,7 +48,6 @@ class EventActivity : AppCompatActivity()  {
         eventDesc.movementMethod = LinkMovementMethod.getInstance()
 
         val eventKey = intent.extras!!.getString("eventKey")
-
         val image = intent.extras!!.getString("imageUrl")
         val longDesc =intent.extras!!.getString("longDesc")
         val title = intent.extras!!.getString("title")
@@ -60,15 +59,8 @@ class EventActivity : AppCompatActivity()  {
         picasso.load(image).into(eventImage)
 
 
-        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
-        database.addValueEventListener(eventListener)
-
-        //val dateClicked = intent.extras!!.getString("EventDate")
-        //title = dateClicked
-        //Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
-
-        //sharedPref = getPreferences(Context.MODE_PRIVATE)
-        isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
+        database = FirebaseDatabase.getInstance().getReference().child("/users")
+        val user = intent.extras!!.getBoolean("F")
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
