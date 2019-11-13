@@ -26,17 +26,19 @@ class CategoryEventsActivity : AppCompatActivity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_category)
         setTitle(R.string.events)
-        val sharedPref = getPreferences(Context.MODE_PRIVATE)
+        val sharedPref = this.getSharedPreferences("user_data", Context.MODE_PRIVATE)
 
         var usersEmail =intent.extras!!.getString("loggedInUserEmail")!!
         var usersName =intent.extras!!.getString("loggedInUserName")!!
+
+
 
         with(sharedPref.edit()){
             putString("loggedInUserEmail", usersEmail)
             putString("loggedInUserName",usersName)
             commit()
         }
-
+        Log.i("CategoryEventsActivity",sharedPref.getString("loggedInUserEmail","ERROR").toString())
 
         categoryClicked = intent.extras!!.getString("category")!!
 
@@ -56,7 +58,7 @@ class CategoryEventsActivity : AppCompatActivity(){
             val categoryEvents = dataSnapshot.children.iterator()
             eventsList.clear()
             while(categoryEvents.hasNext()){
-                var event = categoryEvents.next()
+                val event = categoryEvents.next()
                 val category = event.child("category").value as String
                 if(category.equals(categoryClicked)){
                     val categoryEvent = EventInfo.create()

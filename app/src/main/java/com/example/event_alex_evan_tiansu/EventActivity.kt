@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -31,7 +32,6 @@ class EventActivity : AppCompatActivity() {
     private lateinit var eventTitle: TextView
     private lateinit var eventImage: ImageView
     private lateinit var eventDesc: TextView
-    private lateinit var sharedPrefs : SharedPreferences
     private var isFavorited = false
     private lateinit var userKey : String
 
@@ -54,11 +54,20 @@ class EventActivity : AppCompatActivity() {
         val title = intent.extras!!.getString("title")
         val date = intent.extras!!.getString("eventDate")
 
+        //userName = intent.extras!!.getString("loggedInUserName")!!
+
         setTitle(title)
 
         eventTitle.text = title + "\n" + date
         eventDesc.text = longDesc
         picasso.load(image).into(eventImage)
+
+
+        val sharedPrefs = this.getSharedPreferences("user_data",Context.MODE_PRIVATE)
+        Log.i("EventsActSharedPrefs",sharedPrefs.all.toString())
+        userName = sharedPrefs.getString("loggedInUserName", "ERROR")!!
+
+
 
         usersDB = FirebaseDatabase.getInstance().getReference().child("/users")
         usersDB.addValueEventListener(userListener)
@@ -85,6 +94,7 @@ class EventActivity : AppCompatActivity() {
         //If the event is already favorite it will unfavorite and ice versa
         usersDB.child(userName).child(eventKey + "Faved").setValue(!isFavorited)
 
+        Log.i("favoriteOnClick", "" + !isFavorited)
 
         if (isFavorited) {
 
@@ -109,7 +119,7 @@ class EventActivity : AppCompatActivity() {
             Log.i("userListener",dataSnapshot.toString())
 
             val users = dataSnapshot.children.iterator()
-            userName = sharedPrefs.getString("loggedInUserName", "ERROR")!!
+
 
             while(users.hasNext()) {
                 var user = users.next()
