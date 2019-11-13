@@ -12,9 +12,10 @@ import com.google.firebase.database.*
 
 class MyEventsActivity : AppCompatActivity() {
     //private lateinit var categoryClicked : String
-    private lateinit var database: Query
+    private lateinit var eventsDB: Query
     private lateinit var usersDB : Query
     private var eventsList : MutableList<EventInfo> = mutableListOf()
+    private var myEventsList : MutableList<EventInfo> = mutableListOf()
     private lateinit var mRview : RecyclerView
     private lateinit var sharedPrefs: SharedPreferences
 
@@ -23,8 +24,8 @@ class MyEventsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_category)
         setTitle(R.string.myevents)
 
-        database = FirebaseDatabase.getInstance().getReference("/events")
-        database.addValueEventListener(eventsListener)
+        eventsDB = FirebaseDatabase.getInstance().getReference("/events")
+        eventsDB.addValueEventListener(eventsListener)
 
         sharedPrefs = getPreferences(Context.MODE_PRIVATE)
 
@@ -34,7 +35,7 @@ class MyEventsActivity : AppCompatActivity() {
         mRview = findViewById(R.id.myEvents)
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(eventsList)
+        mRview.adapter = CategoryEventsAdapter(myEventsList)
 
 
     }
@@ -76,15 +77,22 @@ class MyEventsActivity : AppCompatActivity() {
                 val users = dataSnapshot.children.iterator()
                 val email = sharedPrefs.getString("loggedInUser", "ERROR")
 
-                while(users.hasNext()){
+                while(users.hasNext()) {
                     var user = users.next()
                     val userEmail = user.child("email").value as String
 
-                    if (userEmail == email){
-                        for (event in eventsList){
-
+                    if (userEmail == email) {
+                        for (event in eventsList) {
+                            if (user.child(event.key + "Favorited").value as Boolean){
+                                myEventsList.add(event)
+                            }
                         }
+                        break
                     }
+
+
+
+                }
 
             }
 
