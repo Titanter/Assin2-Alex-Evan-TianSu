@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
@@ -24,12 +25,15 @@ data class Event(
 
 class EventActivity : AppCompatActivity() {
 
+    private lateinit var userName: String
+    private lateinit var eventKey: String
     private lateinit var usersDB: DatabaseReference
     private lateinit var eventTitle: TextView
     private lateinit var eventImage: ImageView
     private lateinit var eventDesc: TextView
-
-    private var isFavorited = false;
+    private lateinit var sharedPrefs : SharedPreferences
+    private var isFavorited = false
+    private lateinit var userKey : String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,8 +48,7 @@ class EventActivity : AppCompatActivity() {
         //making links in description clickable
         eventDesc.movementMethod = LinkMovementMethod.getInstance()
 
-        val eventKey = intent.extras!!.getString("eventKey")
-
+        eventKey = intent.extras!!.getString("eventKey")!!
         val image = intent.extras!!.getString("imageUrl")
         val longDesc = intent.extras!!.getString("longDesc")
         val title = intent.extras!!.getString("title")
@@ -57,7 +60,8 @@ class EventActivity : AppCompatActivity() {
         picasso.load(image).into(eventImage)
 
         usersDB = FirebaseDatabase.getInstance().getReference().child("/users")
-        usersDB.addValueEventListener(eventListener)
+        usersDB.addValueEventListener(userListener)
+
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
@@ -78,10 +82,7 @@ class EventActivity : AppCompatActivity() {
     private fun favoriteOnClick(eventKey: String, fab: FloatingActionButton) {
 
         //If the event is already favorite it will unfavorite and ice versa
-        with(sharedPref.edit()) {
-            putBoolean(eventKey + "Favorited", !isFavorited)
-            commit()
-        }
+        usersDB.child(userName).child(eventKey + "Favorited").setValue(!isFavorited)
 
 
         if (isFavorited) {
@@ -98,37 +99,34 @@ class EventActivity : AppCompatActivity() {
         isFavorited = !isFavorited
     }
 
-    private var eventListener: ValueEventListener = object : ValueEventListener {
+    private var userListener: ValueEventListener = object : ValueEventListener {
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("eventListener", "loadItem:onCancelled", databaseError.toException())            }
+            Log.w("userListener", "loadItem:onCancelled", databaseError.toException())            }
 
         override fun onDataChange(dataSnapshot: DataSnapshot){
-            Log.i("eventListener",dataSnapshot.toString())
+            Log.i("userListener",dataSnapshot.toString())
 
             val users = dataSnapshot.children.iterator()
-            val email = sharedPrefs.getString("loggedInUser", "ERROR")
+            userName = sharedPrefs.getString("loggedInUserName", "ERROR")!!
 
             while(users.hasNext()) {
                 var user = users.next()
-                val userEmail = user.child("email").value as String
+                val name = user.key
 
-                if (userEmail == email) {
-                    for (event in eventsList) {
-                        if (user.child(event.key + "Favorited").value as Boolean){
-                            myEventsList.add(event)
-                        }
-                    }
+                if (userName == name) {
+                    isFavorited = user.child(eventKey + "Favorited").value as Boolean
+
                     break
                 }
-
-
 
             }
 
         }
 
     }
+
+
 
 
 }
