@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity() {
         mView.layoutManager = LinearLayoutManager(this)
         mView.adapter = MainActivityCategoryAdapter(categoryList)
 
-        mAuth.addAuthStateListener (mAuthListiner)
+        //mAuth.addAuthStateListener (mAuthListiner)
 
         Log.i("Oncreate","On create finished")
     }
@@ -99,6 +99,8 @@ class MainActivity : AppCompatActivity() {
     private fun loadCategoryList(dataSnapshot : DataSnapshot){
         Log.i("loadCategoryList","Method Started" )
         val categoryIterator = dataSnapshot.children.iterator()
+
+        categoryList.clear()
 
         while(categoryIterator.hasNext()){
             val index  = categoryIterator.next()

@@ -36,7 +36,7 @@ class CategoryEventsActivity : AppCompatActivity(){
     private var categoryEventsListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot){
             val categoryEvents = dataSnapshot.children.iterator()
-            Log.i("categoryEventsListener",dataSnapshot.toString())
+            eventsList.clear()
             while(categoryEvents.hasNext()){
                 var event = categoryEvents.next()
                 val category = event.child("category").value as String

@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -32,8 +33,9 @@ class AuthenticationActivity : AppCompatActivity() {
     var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener{
         override fun onAuthStateChanged(p0: FirebaseAuth) {
             if(mAuth.currentUser != null){
-               Log.i("onAuthStateChanged","Going to CurrentAtivities")
-                startActivity(Intent(this@AuthenticationActivity, MainActivity::class.java))
+                Log.i("onAuthStateChanged","Going to CurrentAtivities")
+                //startActivity(Intent(this@AuthenticationActivity, MainActivity::class.java))
+                startActivity(Intent(this@AuthenticationActivity, CategoryEventsActivity::class.java))
             }
         }
     }
@@ -86,7 +88,14 @@ class AuthenticationActivity : AppCompatActivity() {
 
     public override fun onStart() {
         super.onStart()
-        //val currentUser = mAuth.currentUser
+        val currentUser = mAuth.currentUser
+
+        val sharedPref = getPreferences(Context.MODE_PRIVATE)
+        with(sharedPref.edit()){
+            putString("loggedInUserEmail", currentUser!!.email)
+            putString("loggedInUserName",currentUser!!.displayName)
+            commit()
+        }
         mAuth.addAuthStateListener (mAuthListiner)
     }
 
@@ -99,7 +108,13 @@ class AuthenticationActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     // Sign in success, update UI with the signed-in user's information
                     Log.d("firebaseAuthWithGoogle", "signInWithCredential:success")
-                    //val user = mAuth.currentUser
+                    val user = mAuth.currentUser
+                    val sharedPref = getPreferences(Context.MODE_PRIVATE)
+                    with(sharedPref.edit()){
+                        putString("loggedInUserEmail", user!!.email)
+                        putString("loggedInUserName",user!!.displayName)
+                        commit()
+                    }
                 } else {
                     Log.w("firebaseAuthWithGoogle", "signInWithCredential:failure", task.exception)
                     Toast.makeText(this,"Authentication Failed",Toast.LENGTH_LONG).show()

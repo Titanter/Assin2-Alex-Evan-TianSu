@@ -2,6 +2,7 @@ package com.example.event_alex_evan_tiansu
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
@@ -54,18 +55,11 @@ class EventActivity : AppCompatActivity()  {
         val title = intent.extras!!.getString("title")
         val date = intent.extras!!.getString("eventDate")
 
+        setTitle(title)
 
         eventTitle.text = title + "\n" + date
         eventDesc.text = longDesc
-        //picasso.load(image).into(eventImage)
-
-
-        //database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
-        //database.addValueEventListener(eventListener)
-
-        //val dateClicked = intent.extras!!.getString("EventDate")
-        //title = dateClicked
-        //Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
+        picasso.load(image).into(eventImage)
 
         sharedPref = getPreferences(Context.MODE_PRIVATE)
         isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
@@ -73,10 +67,10 @@ class EventActivity : AppCompatActivity()  {
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
         if (isFavorited) {
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+            fab.backgroundTintList = ( ColorStateList.valueOf(Color.rgb(240, 24, 146)))
         }
         else {
-            fab.setBackgroundColor(Color.TRANSPARENT)
+            fab.backgroundTintList = ( ColorStateList.valueOf(Color.rgb(255, 255, 255)))
         }
 
 
@@ -95,34 +89,20 @@ class EventActivity : AppCompatActivity()  {
             commit()
         }
 
+
         if (isFavorited){
-            fab.setBackgroundColor(Color.TRANSPARENT)
+
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(255, 255, 255))
             Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
         }
         else{
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+
+
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(240, 24, 146))
             Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
         }
 
         isFavorited = !isFavorited
     }
-/*
-    private var eventListener: ValueEventListener = object : ValueEventListener {
-        override fun onDataChange(dataSnapshot: DataSnapshot) {
-            //Get the one event and display its image and description
-            val event = dataSnapshot.getValue(Event::class.java)
-
-            val picasso = Picasso.get()
-            picasso.load(event!!.imageUrl).into(eventImage)
-
-            eventTitle.text = event.title
-            eventDesc.text = event.longDesc
-        }
-        override fun onCancelled(databaseError: DatabaseError) {
-            Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
-        }
-    }
- */
 
 }
