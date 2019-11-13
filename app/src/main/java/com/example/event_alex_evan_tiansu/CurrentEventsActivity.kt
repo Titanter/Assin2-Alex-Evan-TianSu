@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.database.*
 
 class CurrentEventsActivity  : AppCompatActivity(){
-    //private lateinit var categoryClicked : String
     private lateinit var database: Query
     private var eventsList : MutableList<EventInfo> = mutableListOf()
     private lateinit var mRview : RecyclerView
@@ -18,9 +17,6 @@ class CurrentEventsActivity  : AppCompatActivity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_category)
         setTitle(R.string.current)
-        //categoryClicked = intent.extras!!.getString("category")!!
-
-        //Log.i("CurrentEventsActivity",categoryClicked)
 
         database = FirebaseDatabase.getInstance().getReference("/events").orderByChild("category")
         database.addValueEventListener(categoryEventsListener)
@@ -38,7 +34,6 @@ class CurrentEventsActivity  : AppCompatActivity(){
             while(categoryEvents.hasNext()){
                 var event = categoryEvents.next()
                 val category = event.child("category").value as String
-                //if(category.equals(categoryClicked)){
                     val categoryEvent = EventInfo.create()
 
                     categoryEvent.key = event.key as String
@@ -56,7 +51,6 @@ class CurrentEventsActivity  : AppCompatActivity(){
                     */
 
                     eventsList.add(categoryEvent)
-                //}
             }
             (mRview.adapter as CategoryEventsAdapter).notifyDataSetChanged()
         }
