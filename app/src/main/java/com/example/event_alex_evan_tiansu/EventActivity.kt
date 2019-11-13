@@ -2,6 +2,7 @@ package com.example.event_alex_evan_tiansu
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
@@ -64,10 +65,10 @@ class EventActivity : AppCompatActivity()  {
 
 
         if (isFavorited) {
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+            fab.backgroundTintList = ( ColorStateList.valueOf(Color.rgb(240, 24, 146)))
         }
         else {
-            fab.setBackgroundColor(Color.TRANSPARENT)
+            fab.backgroundTintList = ( ColorStateList.valueOf(Color.rgb(255, 255, 255)))
         }
 
 
@@ -85,12 +86,16 @@ class EventActivity : AppCompatActivity()  {
             commit()
         }
 
+
         if (isFavorited){
-            fab.setBackgroundColor(Color.TRANSPARENT)
+            fab.rippleColor = Color.rgb(255, 255, 255)
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(255, 255, 255))
             Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
         }
         else{
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+
+            fab.rippleColor = Color.rgb(240, 24, 146)
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(240, 24, 146))
             Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
         }
 

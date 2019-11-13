@@ -10,6 +10,7 @@ import kotlinx.android.synthetic.main.category_event_list_item.view.*
 
 class CategoryEventsAdapter (events: MutableList<EventInfo>): RecyclerView.Adapter<CustomViewHolder>(){
 
+
     private var listOfEvents: MutableList<EventInfo> = events
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CustomViewHolder {
