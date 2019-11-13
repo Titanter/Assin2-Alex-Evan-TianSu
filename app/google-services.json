@@ -15,6 +15,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "183803383838-q00lg2ihapiafg6fvco7h7lq0472cpv4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "cc0e3ca9a79e33ed536a05eb89d3754cd347e1cb"
+          }
+        },
+        {
+          "client_id": "183803383838-mcd6t0nmbbkgf156guiv33jl2ulpfp82.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "ddc83f2da1f1ea6faa1499d5968b087c422418d6"
+          }
+        },
+        {
           "client_id": "183803383838-jrior7rjh91akprc482pcs7qsbqdvog3.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

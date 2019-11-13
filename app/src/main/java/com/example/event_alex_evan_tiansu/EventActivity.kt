@@ -59,13 +59,13 @@ class EventActivity : AppCompatActivity()  {
         eventDesc.text = longDesc
         //picasso.load(image).into(eventImage)
 
-        /*
-        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
-        database.addValueEventListener(eventListener)
 
-        val dateClicked = intent.extras!!.getString("EventDate")
-        title = dateClicked
-        Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
+        //database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
+        //database.addValueEventListener(eventListener)
+
+        //val dateClicked = intent.extras!!.getString("EventDate")
+        //title = dateClicked
+        //Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
         sharedPref = getPreferences(Context.MODE_PRIVATE)
         isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
@@ -81,10 +81,10 @@ class EventActivity : AppCompatActivity()  {
 
 
         fab.setOnClickListener{
-            favoriteOnClick(eventKey!!, fab)//add database ref,others?
+            favoriteOnClick(eventKey!!, fab)
         }
 
-         */
+
     }
 
     private fun favoriteOnClick( eventKey: String, fab : FloatingActionButton){
