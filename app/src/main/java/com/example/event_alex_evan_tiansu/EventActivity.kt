@@ -22,7 +22,6 @@ class EventActivity : AppCompatActivity()  {
         eventImage = findViewById(R.id.eventImage)
         eventDesc = findViewById(R.id.longDescription)
 
-
         database = FirebaseDatabase.getInstance().getReference()
 
         val dateClicked = intent.extras!!.getString("EventDate")
