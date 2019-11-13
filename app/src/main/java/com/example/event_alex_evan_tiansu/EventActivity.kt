@@ -31,7 +31,7 @@ class EventActivity : AppCompatActivity()  {
     private lateinit var eventTitle: TextView
     private lateinit var eventImage : ImageView
     private lateinit var eventDesc : TextView
-    private lateinit var sharedPref: SharedPreferences
+    //private lateinit var sharedPref: SharedPreferences
     private var isFavorited = false;
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,14 +60,14 @@ class EventActivity : AppCompatActivity()  {
         picasso.load(image).into(eventImage)
 
 
-        //database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
-        //database.addValueEventListener(eventListener)
+        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
+        database.addValueEventListener(eventListener)
 
         //val dateClicked = intent.extras!!.getString("EventDate")
         //title = dateClicked
         //Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
-        sharedPref = getPreferences(Context.MODE_PRIVATE)
+        //sharedPref = getPreferences(Context.MODE_PRIVATE)
         isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
