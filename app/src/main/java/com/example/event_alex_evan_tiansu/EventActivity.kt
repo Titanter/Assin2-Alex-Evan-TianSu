@@ -54,8 +54,9 @@ class EventActivity : AppCompatActivity() {
         val title = intent.extras!!.getString("title")
         val date = intent.extras!!.getString("eventDate")
 
+        setTitle(title)
 
-        eventTitle.text = "$title On $date"
+        eventTitle.text = title + "\n" + date
         eventDesc.text = longDesc
         picasso.load(image).into(eventImage)
 
@@ -125,8 +126,5 @@ class EventActivity : AppCompatActivity() {
         }
 
     }
-
-
-
 
 }
