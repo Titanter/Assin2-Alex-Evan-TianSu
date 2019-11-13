@@ -55,9 +55,9 @@ class EventActivity : AppCompatActivity()  {
         val date = intent.extras!!.getString("eventDate")
 
 
-        eventTitle.text = "$title On $date"
+        eventTitle.text = title + "\n" + date
         eventDesc.text = longDesc
-        picasso.load(image).into(eventImage)
+        //picasso.load(image).into(eventImage)
 
         /*
         database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
