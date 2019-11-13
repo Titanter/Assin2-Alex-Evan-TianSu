@@ -26,7 +26,7 @@ class CategoryEventsAdapter (events: MutableList<EventInfo>): RecyclerView.Adapt
 
     override fun onBindViewHolder(holder: CustomViewHolder, position: Int) {
         var date = listOfEvents[position].date
-        var description =  listOfEvents[position].longDesc
+        var description =  listOfEvents[position].shortenDesc
         var eventKey =  listOfEvents[position].key
 
         holder.view.date?.text = date
@@ -36,6 +36,9 @@ class CategoryEventsAdapter (events: MutableList<EventInfo>): RecyclerView.Adapt
             val intent = Intent(Intent(holder.view.context, EventActivity::class.java))
             intent.putExtra("eventDate",date)
             intent.putExtra("eventKey", eventKey)
+            intent.putExtra("longDesc",listOfEvents[position].longDesc)
+            intent.putExtra("imageUrl",listOfEvents[position].imageUrl)
+            intent.putExtra("title",listOfEvents[position].title)
 
             ContextCompat.startActivity(holder.view.context, intent, null)
         }

@@ -49,13 +49,10 @@ class CategoryEventsActivity : AppCompatActivity(){
                     categoryEvent.imageUrl = event.child("imageUrl").value as String
                     categoryEvent.title = event.child("title").value as String
 
-                    //We are going to need to have a short description field in the database and show that as a short description
 
-                    /*
-                    if (desc.length > 30){
-                        desc = desc.substring(0, 30) + "..."
+                    if (categoryEvent.longDesc.length > 30){
+                        categoryEvent.shortenDesc = categoryEvent.longDesc.substring(0, 45) + "..."
                     }
-                    */
 
                     eventsList.add(categoryEvent)
                 }
