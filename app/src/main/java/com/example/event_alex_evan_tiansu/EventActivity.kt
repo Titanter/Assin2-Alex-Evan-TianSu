@@ -82,7 +82,7 @@ class EventActivity : AppCompatActivity() {
     private fun favoriteOnClick(eventKey: String, fab: FloatingActionButton) {
 
         //If the event is already favorite it will unfavorite and ice versa
-        usersDB.child(userName).child(eventKey + "Favorited").setValue(!isFavorited)
+        usersDB.child(userName).child(eventKey + "Faved").setValue(!isFavorited)
 
 
         if (isFavorited) {
@@ -115,7 +115,7 @@ class EventActivity : AppCompatActivity() {
                 val name = user.key
 
                 if (userName == name) {
-                    isFavorited = user.child(eventKey + "Favorited").value as Boolean
+                    isFavorited = user.child(eventKey + "Faved").value as Boolean
 
                     break
                 }

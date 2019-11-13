@@ -75,7 +75,7 @@ class MyEventsActivity : AppCompatActivity() {
                 Log.i("usersListener",dataSnapshot.toString())
 
                 val users = dataSnapshot.children.iterator()
-                val email = sharedPrefs.getString("loggedInUser", "ERROR")
+                val email = sharedPrefs.getString("loggedInUserEmail", "ERROR")
 
                 while(users.hasNext()) {
                     var user = users.next()
@@ -83,7 +83,7 @@ class MyEventsActivity : AppCompatActivity() {
 
                     if (userEmail == email) {
                         for (event in eventsList) {
-                            if (user.child(event.key + "Favorited").value as Boolean){
+                            if (user.child(event.key + "Faved").value as Boolean){
                                 myEventsList.add(event)
                             }
                         }
