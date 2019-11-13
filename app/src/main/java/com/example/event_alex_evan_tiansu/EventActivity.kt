@@ -63,7 +63,6 @@ class EventActivity : AppCompatActivity()  {
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
-
         if (isFavorited) {
             fab.backgroundTintList = ( ColorStateList.valueOf(Color.rgb(240, 24, 146)))
         }
@@ -88,13 +87,13 @@ class EventActivity : AppCompatActivity()  {
 
 
         if (isFavorited){
-            fab.rippleColor = Color.rgb(255, 255, 255)
+
             fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(255, 255, 255))
             Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
         }
         else{
 
-            fab.rippleColor = Color.rgb(240, 24, 146)
+
             fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(240, 24, 146))
             Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
         }

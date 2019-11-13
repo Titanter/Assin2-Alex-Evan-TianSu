@@ -7,6 +7,7 @@
 
     <ImageView
         android:id="@+id/eventImage"
+        android:maxHeight="100dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:srcCompat="@tools:sample/avatars[8]" />
@@ -35,6 +36,8 @@
         app:borderWidth="0dp"
         android:clickable="true"
         app:backgroundTint="#00FFFFFF"
+        app:rippleColor="#f01892"
+
         app:layout_anchorGravity="bottom|right|end"
         app:srcCompat="@drawable/baseline_favorite_black_18dp" />
 
