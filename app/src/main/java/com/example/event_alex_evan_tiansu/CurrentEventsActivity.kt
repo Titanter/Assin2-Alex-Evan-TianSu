@@ -24,6 +24,7 @@ class CurrentEventsActivity  : AppCompatActivity(){
         //replace with database code later
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(testDate,shortDes, eventKeys)
+        //This method now takes input a MutableList<EventInfo>
+        //mRview.adapter = CategoryEventsAdapter(testDate,shortDes, eventKeys)
     }
 }

@@ -102,11 +102,13 @@ class MainActivity : AppCompatActivity() {
 
         while(categoryIterator.hasNext()){
             val index  = categoryIterator.next()
+
             val map = index.getValue() as HashMap <*,*>
 
             val c = CategoryInfo.create()
             c.category = map["category"] as String
             c.image = map["image"] as String
+            c.key = index.key as String
 
             categoryList.add(c)
         }

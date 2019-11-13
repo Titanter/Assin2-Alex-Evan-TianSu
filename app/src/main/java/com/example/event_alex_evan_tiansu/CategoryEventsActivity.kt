@@ -13,9 +13,7 @@ class CategoryEventsActivity : AppCompatActivity(){
 
     private lateinit var categoryClicked : String
     private lateinit var database: Query
-    private lateinit var dates: ArrayList<String>
-    private lateinit var shortDescs: ArrayList<String>
-    private lateinit var eventKeys: ArrayList<String>
+    private var eventsList : MutableList<EventInfo> = mutableListOf()
     private lateinit var mRview : RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,44 +21,48 @@ class CategoryEventsActivity : AppCompatActivity(){
         setContentView(R.layout.activity_category)
         setTitle(R.string.events)
         categoryClicked = intent.extras!!.getString("category")!!
-        //Toast.makeText(this,categoryClicked,Toast.LENGTH_SHORT).show()
-        dates = ArrayList()
-        shortDescs = ArrayList()
-        eventKeys = ArrayList()
 
-        database = FirebaseDatabase.getInstance().getReference().child("/events").orderByChild("category").equalTo(categoryClicked)
+        Log.i("EventsActivity",categoryClicked)
+
+        database = FirebaseDatabase.getInstance().getReference("/events").orderByChild("category")
         database.addValueEventListener(categoryEventsListener)
 
         mRview = findViewById(R.id.categorieEvents)
 
         mRview.layoutManager= LinearLayoutManager(this)
-        mRview.adapter = CategoryEventsAdapter(dates,shortDescs, eventKeys)
-
+        mRview.adapter = CategoryEventsAdapter(eventsList)
     }
 
     private var categoryEventsListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot){
             val categoryEvents = dataSnapshot.children.iterator()
-
-            var event : DataSnapshot
-
+            Log.i("categoryEventsListener",dataSnapshot.toString())
             while(categoryEvents.hasNext()){
-                event = categoryEvents.next()
-                val date = event.child("date").value as String
-                var desc = event.child("longDesc").value as String
-                val eventKey = event.key as String
-                Log.i("EventsAc",date +" " +desc + " " +eventKey)
+                var event = categoryEvents.next()
+                val category = event.child("category").value as String
+                if(category.equals(categoryClicked)){
+                    val categoryEvent = EventInfo.create()
 
-                if (desc.length > 30){
-                    desc = desc.substring(0, 30) + "..."
+                    categoryEvent.key = event.key as String
+                    categoryEvent.date = event.child("date").value as String
+                    categoryEvent.longDesc = event.child("longDesc").value as String
+                    categoryEvent.imageUrl = event.child("imageUrl").value as String
+                    categoryEvent.title = event.child("title").value as String
+
+                    //We are going to need to have a short description field in the database and show that as a short description
+
+                    /*
+                    if (desc.length > 30){
+                        desc = desc.substring(0, 30) + "..."
+                    }
+                    */
+
+                    eventsList.add(categoryEvent)
                 }
-
-                dates.add(date)
-                shortDescs.add(desc)
-                eventKeys.add(eventKey)
             }
             (mRview.adapter as CategoryEventsAdapter).notifyDataSetChanged()
         }
+
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
             Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())

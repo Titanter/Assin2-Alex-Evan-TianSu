@@ -8,10 +8,9 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.category_event_list_item.view.*
 
-class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <String> , eventKeys : ArrayList<String> ): RecyclerView.Adapter<CustomViewHolder>(){
-    private var listOfDates  = dates
-    private var listOfShortDescriptions = shortDes
-    private var listOfEventkeys = eventKeys
+class CategoryEventsAdapter (events: MutableList<EventInfo>): RecyclerView.Adapter<CustomViewHolder>(){
+
+    private var listOfEvents: MutableList<EventInfo> = events
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CustomViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
@@ -21,13 +20,13 @@ class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <Str
     }
 
     override fun getItemCount(): Int {
-        return listOfDates.size
+        return listOfEvents.size
     }
 
     override fun onBindViewHolder(holder: CustomViewHolder, position: Int) {
-        var date = listOfDates[position]
-        var description = listOfShortDescriptions[position]
-        var eventKey = listOfEventkeys[position]
+        var date = listOfEvents[position].date
+        var description =  listOfEvents[position].longDesc
+        var eventKey =  listOfEvents[position].key
 
         holder.view.date?.text = date
         holder.view.shortDescription?.text = description
@@ -38,8 +37,6 @@ class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <Str
             intent.putExtra("eventKey", eventKey)
 
             ContextCompat.startActivity(holder.view.context, intent, null)
-
-            //Toast.makeText(holder.view.context,category,Toast.LENGTH_SHORT).show()
         }
 
         Log.i("onBindViewHolder","Text binded to layout for the categories")
