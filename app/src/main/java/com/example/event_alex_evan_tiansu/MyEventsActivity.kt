@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -9,18 +10,19 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.database.*
 
 class MyEventsActivity : AppCompatActivity() {
-    private lateinit var categoryClicked : String
+    //private lateinit var categoryClicked : String
     private lateinit var database: Query
     private var eventsList : MutableList<EventInfo> = mutableListOf()
     private lateinit var mRview : RecyclerView
+    private lateinit var sharedPref: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_category)
         setTitle(R.string.events)
-        categoryClicked = intent.extras!!.getString("category")!!
+        //categoryClicked = intent.extras!!.getString("category")!!
 
-        Log.i("EventsActivity",categoryClicked)
+        //Log.i("EventsActivity",categoryClicked)
 
         database = FirebaseDatabase.getInstance().getReference("/events").orderByChild("category")
         database.addValueEventListener(categoryEventsListener)
@@ -29,6 +31,8 @@ class MyEventsActivity : AppCompatActivity() {
 
         mRview.layoutManager= LinearLayoutManager(this)
         mRview.adapter = CategoryEventsAdapter(eventsList)
+
+
     }
 
     private var categoryEventsListener: ValueEventListener = object : ValueEventListener {
@@ -38,7 +42,7 @@ class MyEventsActivity : AppCompatActivity() {
             while(categoryEvents.hasNext()){
                 var event = categoryEvents.next()
                 val category = event.child("category").value as String
-                if(category.equals(categoryClicked)){
+                //if(category.equals(categoryClicked)){
                     val categoryEvent = EventInfo.create()
 
                     categoryEvent.key = event.key as String
@@ -56,7 +60,7 @@ class MyEventsActivity : AppCompatActivity() {
                     */
 
                     eventsList.add(categoryEvent)
-                }
+                //}
             }
             (mRview.adapter as CategoryEventsAdapter).notifyDataSetChanged()
         }
