@@ -6,9 +6,9 @@ class EventInfo {
     }
 
     var key : String = ""
-    var category : String = ""
     var date : String = ""
     var imageUrl : String = ""
     var longDesc : String = ""
     var title : String = ""
+    var shortenDesc : String = ""
 }
