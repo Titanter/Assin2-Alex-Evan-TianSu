@@ -42,26 +42,35 @@ class EventActivity : AppCompatActivity()  {
         eventTitle = findViewById(R.id.eventTitle)
         eventDesc = findViewById(R.id.longDescription)
 
+        val picasso = Picasso.get()
+
         //making links in description clickable
         eventDesc.movementMethod = LinkMovementMethod.getInstance()
 
         val eventKey = intent.extras!!.getString("eventKey")
 
+        val image = intent.extras!!.getString("imageUrl")
+        val longDesc =intent.extras!!.getString("longDesc")
+        val title = intent.extras!!.getString("title")
+        val date = intent.extras!!.getString("eventDate")
+
+
+        eventTitle.text = "$title On $date"
+        eventDesc.text = longDesc
+        picasso.load(image).into(eventImage)
+
+        /*
         database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
         database.addValueEventListener(eventListener)
-
 
         val dateClicked = intent.extras!!.getString("EventDate")
         title = dateClicked
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
-
         sharedPref = getPreferences(Context.MODE_PRIVATE)
         isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
 
-
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
-
 
         if (isFavorited) {
             fab.setBackgroundColor(Color.rgb(240, 24, 146))
@@ -72,9 +81,10 @@ class EventActivity : AppCompatActivity()  {
 
 
         fab.setOnClickListener{
-            favoriteOnClick(eventKey, fab)//add database ref,others?
-
+            favoriteOnClick(eventKey!!, fab)//add database ref,others?
         }
+
+         */
     }
 
     private fun favoriteOnClick( eventKey: String, fab : FloatingActionButton){
@@ -96,7 +106,7 @@ class EventActivity : AppCompatActivity()  {
 
         isFavorited = !isFavorited
     }
-
+/*
     private var eventListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot) {
             //Get the one event and display its image and description
@@ -113,5 +123,6 @@ class EventActivity : AppCompatActivity()  {
             Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
         }
     }
+ */
 
 }
