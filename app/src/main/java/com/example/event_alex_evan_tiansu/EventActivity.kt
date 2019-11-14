@@ -26,6 +26,7 @@ data class Event(
 
 class EventActivity : AppCompatActivity() {
 
+    private lateinit var fab: FloatingActionButton
     private lateinit var userName: String
     private lateinit var eventKey: String
     private lateinit var usersDB: DatabaseReference
@@ -64,22 +65,17 @@ class EventActivity : AppCompatActivity() {
 
 
         val sharedPrefs = this.getSharedPreferences("user_data",Context.MODE_PRIVATE)
-        Log.i("EventsActSharedPrefs",sharedPrefs.all.toString())
+        Log.i("/T",sharedPrefs.all.toString())
         userName = sharedPrefs.getString("loggedInUserName", "ERROR")!!
 
-
+        fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
         usersDB = FirebaseDatabase.getInstance().getReference().child("/users")
         usersDB.addValueEventListener(userListener)
 
 
-        val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
+        Log.i("isFavorited2", isFavorited.toString())
 
-        if (isFavorited) {
-            fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(240, 24, 146)))
-        } else {
-            fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(255, 255, 255)))
-        }
 
 
         fab.setOnClickListener {
@@ -127,7 +123,13 @@ class EventActivity : AppCompatActivity() {
 
                 if (userName == name) {
                     isFavorited = user.child(eventKey + "Faved").value as Boolean
-
+                    Log.i("isFavorited1", isFavorited.toString())
+                    
+                    if (isFavorited) {
+                        fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(240, 24, 146)))
+                    } else {
+                        fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(255, 255, 255)))
+                    }
                     break
                 }
 

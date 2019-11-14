@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "183803383838-j4876usvcf7e2jgtochda09o132r2u5i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "79e774e1a1091644df1f21486f088c55242111a6"
+          }
+        },
+        {
           "client_id": "183803383838-q00lg2ihapiafg6fvco7h7lq0472cpv4.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

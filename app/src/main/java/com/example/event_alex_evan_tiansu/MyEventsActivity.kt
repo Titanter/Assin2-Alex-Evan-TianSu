@@ -31,7 +31,6 @@ class MyEventsActivity : AppCompatActivity() {
 
         usersDB = FirebaseDatabase.getInstance().getReference("/users")
 
-
         mRview = findViewById(R.id.myEvents)
 
         mRview.layoutManager= LinearLayoutManager(this)
