@@ -5,6 +5,7 @@ class CategoryInfo {
         fun create(): CategoryInfo = CategoryInfo()
     }
 
-    var category: String? = null
-    var image: String? = null
+    var category: String = ""
+    var image: String = ""
+    var key : String = ""
 }

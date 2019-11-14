@@ -1,5 +1,6 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -27,21 +28,34 @@ class AuthenticationActivity : AppCompatActivity() {
     private lateinit var signIn : SignInButton
     private lateinit var mAuth : FirebaseAuth
     private lateinit var mGoogleSignInClient : GoogleSignInClient
+    private lateinit var categoryClicked : String
     private var RC_SIGN_IN = 1
 
-    var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener{
+    var mAuthListiner : FirebaseAuth.AuthStateListener = object : FirebaseAuth.AuthStateListener {
         override fun onAuthStateChanged(p0: FirebaseAuth) {
-            if(mAuth.currentUser != null){
-               Log.i("onAuthStateChanged","Going to CurrentAtivities")
-                startActivity(Intent(this@AuthenticationActivity, MainActivity::class.java))
+            if (mAuth.currentUser != null) {
+                Log.i("onAuthStateChanged", "Going to CategoryEventsActivity")
+                val currentUser = mAuth.currentUser
+                //startActivity(Intent(this@AuthenticationActivity, MainActivity::class.java))
+                val intent =
+                    Intent(Intent(this@AuthenticationActivity, CategoryEventsActivity::class.java))
+
+                intent.putExtra("loggedInUserName", currentUser?.displayName.toString())
+                intent.putExtra("loggedInUserEmail", currentUser?.email.toString())
+                intent.putExtra("category", categoryClicked)
+
+                startActivity(intent)
+
             }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_authentication)
         setTitle(R.string.auth)
+        categoryClicked = intent.extras!!.getString("category")!!
 
         signIn = findViewById(R.id.signInButton)
         mAuth = FirebaseAuth.getInstance()
@@ -86,7 +100,7 @@ class AuthenticationActivity : AppCompatActivity() {
 
     public override fun onStart() {
         super.onStart()
-        //val currentUser = mAuth.currentUser
+        val currentUser = mAuth.currentUser
         mAuth.addAuthStateListener (mAuthListiner)
     }
 
@@ -99,8 +113,9 @@ class AuthenticationActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     // Sign in success, update UI with the signed-in user's information
                     Log.d("firebaseAuthWithGoogle", "signInWithCredential:success")
-                    //val user = mAuth.currentUser
-                } else {
+                    val user = mAuth.currentUser
+                }
+                else {
                     Log.w("firebaseAuthWithGoogle", "signInWithCredential:failure", task.exception)
                     Toast.makeText(this,"Authentication Failed",Toast.LENGTH_LONG).show()
                 }

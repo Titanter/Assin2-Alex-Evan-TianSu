@@ -2,6 +2,7 @@ package com.example.event_alex_evan_tiansu
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
@@ -10,8 +11,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.firebase.database.*
 import com.squareup.picasso.Picasso
@@ -25,14 +24,16 @@ data class Event(
     var title: String = ""
 )
 
-class EventActivity : AppCompatActivity()  {
+class EventActivity : AppCompatActivity() {
 
-    private lateinit var database: DatabaseReference
+    private lateinit var userName: String
+    private lateinit var eventKey: String
+    private lateinit var usersDB: DatabaseReference
     private lateinit var eventTitle: TextView
-    private lateinit var eventImage : ImageView
-    private lateinit var eventDesc : TextView
-    private lateinit var sharedPref: SharedPreferences
-    private var isFavorited = false;
+    private lateinit var eventImage: ImageView
+    private lateinit var eventDesc: TextView
+    private var isFavorited = false
+    private lateinit var userKey : String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,77 +43,98 @@ class EventActivity : AppCompatActivity()  {
         eventTitle = findViewById(R.id.eventTitle)
         eventDesc = findViewById(R.id.longDescription)
 
+        val picasso = Picasso.get()
 
         //making links in description clickable
         eventDesc.movementMethod = LinkMovementMethod.getInstance()
 
-        val eventKey = intent.extras!!.getString("eventKey")
+        eventKey = intent.extras!!.getString("eventKey")!!
+        val image = intent.extras!!.getString("imageUrl")
+        val longDesc = intent.extras!!.getString("longDesc")
+        val title = intent.extras!!.getString("title")
+        val date = intent.extras!!.getString("eventDate")
 
-        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
-        database.addValueEventListener(eventListener)
+        //userName = intent.extras!!.getString("loggedInUserName")!!
+
+        setTitle(title)
+
+        eventTitle.text = title + "\n" + date
+        eventDesc.text = longDesc
+        picasso.load(image).into(eventImage)
 
 
-        val dateClicked = intent.extras!!.getString("EventDate")
-        title = dateClicked
-        Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
+        val sharedPrefs = this.getSharedPreferences("user_data",Context.MODE_PRIVATE)
+        Log.i("EventsActSharedPrefs",sharedPrefs.all.toString())
+        userName = sharedPrefs.getString("loggedInUserName", "ERROR")!!
 
 
-        sharedPref = getPreferences(Context.MODE_PRIVATE)
-        isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
+
+        usersDB = FirebaseDatabase.getInstance().getReference().child("/users")
+        usersDB.addValueEventListener(userListener)
 
 
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
 
-
         if (isFavorited) {
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
-        }
-        else {
-            fab.setBackgroundColor(Color.TRANSPARENT)
+            fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(240, 24, 146)))
+        } else {
+            fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(255, 255, 255)))
         }
 
 
-        fab.setOnClickListener{
-            favoriteOnClick(eventKey, fab)//add database ref,others?
-
+        fab.setOnClickListener {
+            favoriteOnClick(eventKey!!, fab)
         }
+
+
     }
 
-    private fun favoriteOnClick( eventKey: String, fab : FloatingActionButton){
+    private fun favoriteOnClick(eventKey: String, fab: FloatingActionButton) {
 
         //If the event is already favorite it will unfavorite and ice versa
-        with(sharedPref.edit()){
-            putBoolean(eventKey + "Favorited", !isFavorited)
-            commit()
-        }
+        usersDB.child(userName).child(eventKey + "Faved").setValue(!isFavorited)
 
-        if (isFavorited){
-            fab.setBackgroundColor(Color.TRANSPARENT)
+        Log.i("favoriteOnClick", "" + !isFavorited)
+
+        if (isFavorited) {
+
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(255, 255, 255))
             Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
-        }
-        else{
-            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+        } else {
+
+
+            fab.backgroundTintList = ColorStateList.valueOf(Color.rgb(240, 24, 146))
             Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
         }
 
         isFavorited = !isFavorited
     }
 
-    private var eventListener: ValueEventListener = object : ValueEventListener {
-        override fun onDataChange(dataSnapshot: DataSnapshot) {
-            //Get the one event and display its image and description
-            val event = dataSnapshot.getValue(Event::class.java)
-
-            val picasso = Picasso.get()
-            picasso.load(event!!.imageUrl).into(eventImage)
-
-            eventTitle.text = event.title
-            eventDesc.text = event.longDesc
-        }
+    private var userListener: ValueEventListener = object : ValueEventListener {
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
-            Log.w("categoryListener", "loadItem:onCancelled", databaseError.toException())
+            Log.w("userListener", "loadItem:onCancelled", databaseError.toException())            }
+
+        override fun onDataChange(dataSnapshot: DataSnapshot){
+            Log.i("userListener",dataSnapshot.toString())
+
+            val users = dataSnapshot.children.iterator()
+
+
+            while(users.hasNext()) {
+                var user = users.next()
+                val name = user.key
+
+                if (userName == name) {
+                    isFavorited = user.child(eventKey + "Faved").value as Boolean
+
+                    break
+                }
+
+            }
+
         }
+
     }
 
 }

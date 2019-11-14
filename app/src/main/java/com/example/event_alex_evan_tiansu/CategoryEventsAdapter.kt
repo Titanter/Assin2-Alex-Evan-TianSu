@@ -8,10 +8,10 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.category_event_list_item.view.*
 
-class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <String> , eventKeys : ArrayList<String> ): RecyclerView.Adapter<CustomViewHolder>(){
-    private var listOfDates  = dates
-    private var listOfShortDescriptions = shortDes
-    private var listOfEventkeys = eventKeys
+class CategoryEventsAdapter (events: MutableList<EventInfo>): RecyclerView.Adapter<CustomViewHolder>(){
+
+
+    private var listOfEvents: MutableList<EventInfo> = events
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CustomViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
@@ -21,13 +21,13 @@ class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <Str
     }
 
     override fun getItemCount(): Int {
-        return listOfDates.size
+        return listOfEvents.size
     }
 
     override fun onBindViewHolder(holder: CustomViewHolder, position: Int) {
-        var date = listOfDates[position]
-        var description = listOfShortDescriptions[position]
-        var eventKey = listOfEventkeys[position]
+        var date = listOfEvents[position].date
+        var description =  listOfEvents[position].shortenDesc
+        var eventKey =  listOfEvents[position].key
 
         holder.view.date?.text = date
         holder.view.shortDescription?.text = description
@@ -36,10 +36,11 @@ class CategoryEventsAdapter (dates :ArrayList <String>, shortDes: ArrayList <Str
             val intent = Intent(Intent(holder.view.context, EventActivity::class.java))
             intent.putExtra("eventDate",date)
             intent.putExtra("eventKey", eventKey)
+            intent.putExtra("longDesc",listOfEvents[position].longDesc)
+            intent.putExtra("imageUrl",listOfEvents[position].imageUrl)
+            intent.putExtra("title",listOfEvents[position].title)
 
             ContextCompat.startActivity(holder.view.context, intent, null)
-
-            //Toast.makeText(holder.view.context,category,Toast.LENGTH_SHORT).show()
         }
 
         Log.i("onBindViewHolder","Text binded to layout for the categories")

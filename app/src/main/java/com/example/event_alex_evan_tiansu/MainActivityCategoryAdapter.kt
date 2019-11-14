@@ -48,8 +48,10 @@ class MainActivityCategoryAdapter (categories: MutableList<CategoryInfo> ): Recy
         picasso.load(categoryPic).into(holder.view.categoryImage)
 
         holder.view.setOnClickListener{
-            val intent = Intent(Intent(holder.view.context, CategoryEventsActivity::class.java))
-            intent.putExtra("category",categoryInfo.category)
+            //val intent = Intent(Intent(holder.view.context, CategoryEventsActivity::class.java))
+            val intent = Intent(Intent(holder.view.context, AuthenticationActivity::class.java))
+
+            intent.putExtra("category",categoryInfo.key)
             startActivity(holder.view.context,intent,null)
         }
 
