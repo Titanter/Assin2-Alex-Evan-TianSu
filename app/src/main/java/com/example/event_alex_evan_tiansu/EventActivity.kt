@@ -1,6 +1,10 @@
 package com.example.event_alex_evan_tiansu
 
+import android.content.Context
+import android.content.SharedPreferences
+import android.graphics.Color
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
 import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
@@ -9,41 +13,101 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.firebase.database.*
+import com.squareup.picasso.Picasso
 
-private lateinit var database: DatabaseReference
-private lateinit var eventImage : ImageView
-private lateinit var eventDesc : TextView
+@IgnoreExtraProperties
+data class Event(
+    var category: String = "",
+    var date: String = "",
+    var imageUrl: String = "",
+    var longDesc: String = "",
+    var title: String = ""
+)
 
 class EventActivity : AppCompatActivity()  {
+
+    private lateinit var database: DatabaseReference
+    private lateinit var eventTitle: TextView
+    private lateinit var eventImage : ImageView
+    private lateinit var eventDesc : TextView
+    private lateinit var sharedPref: SharedPreferences
+    private var isFavorited = false;
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event)
 
         eventImage = findViewById(R.id.eventImage)
+        eventTitle = findViewById(R.id.eventTitle)
         eventDesc = findViewById(R.id.longDescription)
 
-        database = FirebaseDatabase.getInstance().getReference()
+
+        //making links in description clickable
+        eventDesc.movementMethod = LinkMovementMethod.getInstance()
+
+        val eventKey = intent.extras!!.getString("eventKey")
+
+        database = FirebaseDatabase.getInstance().getReference().child("events").child(eventKey!!)
+        database.addValueEventListener(eventListener)
+
 
         val dateClicked = intent.extras!!.getString("EventDate")
-        setTitle(dateClicked)
+        title = dateClicked
         Toast.makeText(this,dateClicked, Toast.LENGTH_SHORT).show()
 
+
+        sharedPref = getPreferences(Context.MODE_PRIVATE)
+        isFavorited = sharedPref.getBoolean(eventKey + "Favorited", false)
+
+
         val fab = findViewById<FloatingActionButton>(R.id.floatingActionButton)
+
+
+        if (isFavorited) {
+            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+        }
+        else {
+            fab.setBackgroundColor(Color.TRANSPARENT)
+        }
+
+
         fab.setOnClickListener{
-            Toast.makeText(this,"Favorited!",Toast.LENGTH_SHORT).show()
+            favoriteOnClick(eventKey, fab)//add database ref,others?
+
         }
     }
 
-    /**
-     * This variable is an event listener on the database, so if
-     * the database is changed this will be called also this is called
-     * on start of the application
-     *
-     * ** Change for Event activity **
-     */
-    private var categoryListener: ValueEventListener = object : ValueEventListener {
+    private fun favoriteOnClick( eventKey: String, fab : FloatingActionButton){
+
+        //If the event is already favorite it will unfavorite and ice versa
+        with(sharedPref.edit()){
+            putBoolean(eventKey + "Favorited", !isFavorited)
+            commit()
+        }
+
+        if (isFavorited){
+            fab.setBackgroundColor(Color.TRANSPARENT)
+            Toast.makeText(this, "Unfavorited!", Toast.LENGTH_SHORT).show()
+        }
+        else{
+            fab.setBackgroundColor(Color.rgb(240, 24, 146))
+            Toast.makeText(this, "Favorited!", Toast.LENGTH_SHORT).show()
+        }
+
+        isFavorited = !isFavorited
+    }
+
+    private var eventListener: ValueEventListener = object : ValueEventListener {
         override fun onDataChange(dataSnapshot: DataSnapshot) {
-            loadCategoryList(dataSnapshot)
+            //Get the one event and display its image and description
+            val event = dataSnapshot.getValue(Event::class.java)
+
+            val picasso = Picasso.get()
+            picasso.load(event!!.imageUrl).into(eventImage)
+
+            eventTitle.text = event.title
+            eventDesc.text = event.longDesc
         }
         override fun onCancelled(databaseError: DatabaseError) {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
