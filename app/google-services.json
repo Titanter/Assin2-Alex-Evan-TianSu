@@ -1,0 +1,80 @@
+{
+  "project_info": {
+    "project_number": "183803383838",
+    "firebase_url": "https://event-alex-evan-tiansu.firebaseio.com",
+    "project_id": "event-alex-evan-tiansu",
+    "storage_bucket": "event-alex-evan-tiansu.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183803383838:android:a44c6a69f5b4f3cee39e0f",
+        "android_client_info": {
+          "package_name": "com.example.event_alex_evan_tiansu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "183803383838-j4876usvcf7e2jgtochda09o132r2u5i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "79e774e1a1091644df1f21486f088c55242111a6"
+          }
+        },
+        {
+          "client_id": "183803383838-q00lg2ihapiafg6fvco7h7lq0472cpv4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "cc0e3ca9a79e33ed536a05eb89d3754cd347e1cb"
+          }
+        },
+        {
+          "client_id": "183803383838-mcd6t0nmbbkgf156guiv33jl2ulpfp82.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "ddc83f2da1f1ea6faa1499d5968b087c422418d6"
+          }
+        },
+        {
+          "client_id": "183803383838-jrior7rjh91akprc482pcs7qsbqdvog3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "16e5ed579945edc9fbd57d5e6b04905064e8582f"
+          }
+        },
+        {
+          "client_id": "183803383838-grcmpbukrhi7asj98dj62c03on00hqhm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_alex_evan_tiansu",
+            "certificate_hash": "bba768c9874c8d64dab264247d9ddb0a5404e204"
+          }
+        },
+        {
+          "client_id": "183803383838-6hk0f4e5gl7h0ihomet9lv0igbt1gf44.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBioEZYnghdUiRwtwdVIfAkIzrtCE_14lQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "183803383838-6hk0f4e5gl7h0ihomet9lv0igbt1gf44.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
