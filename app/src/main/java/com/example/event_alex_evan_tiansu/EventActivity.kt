@@ -36,6 +36,10 @@ class EventActivity : AppCompatActivity() {
     private var isFavorited = false
     private lateinit var userKey : String
 
+    /**
+     * Sets up several UI elements using the data from intent extras. Also retrives the authenticated
+     * user from shared preferences
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event)
@@ -85,9 +89,12 @@ class EventActivity : AppCompatActivity() {
 
     }
 
+    /**
+     *  If the event is already favorited, it will unfavorite it and ice versa and update the database
+     */
     private fun favoriteOnClick(eventKey: String, fab: FloatingActionButton) {
 
-        //If the event is already favorite it will unfavorite and ice versa
+
         usersDB.child(userName).child(eventKey + "Faved").setValue(!isFavorited)
 
         Log.i("favoriteOnClick", "" + !isFavorited)
@@ -111,6 +118,10 @@ class EventActivity : AppCompatActivity() {
             Toast.makeText(null,"An Error Occured Try Again Later",Toast.LENGTH_LONG).show()
             Log.w("userListener", "loadItem:onCancelled", databaseError.toException())            }
 
+        /**
+         * Retrieves the authenticated user from the database and checks whether or not the event is favorited.
+         * Sets the background color of the FAB appropiately
+         */
         override fun onDataChange(dataSnapshot: DataSnapshot){
             Log.i("userListener",dataSnapshot.toString())
 
@@ -124,7 +135,7 @@ class EventActivity : AppCompatActivity() {
                 if (userName == name) {
                     isFavorited = user.child(eventKey + "Faved").value as Boolean
                     Log.i("isFavorited1", isFavorited.toString())
-                    
+
                     if (isFavorited) {
                         fab.backgroundTintList = (ColorStateList.valueOf(Color.rgb(240, 24, 146)))
                     } else {
